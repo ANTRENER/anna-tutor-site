@@ -1,0 +1,258 @@
+import { useState } from 'react'
+import { QRCodeSVG } from 'qrcode.react'
+import annaPhoto from './assets/ania_sajt.jpg'
+import {
+  TELEGRAM,
+  TELEGRAM_HANDLE,
+  studentServices,
+  tutorServices,
+  studentPrices,
+  tutorPrices,
+  portfolio,
+} from './data.js'
+
+function CTAButton({ children, className = '' }) {
+  return (
+    <a
+      href={TELEGRAM}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`cta ${className}`}
+    >
+      <span className="cta__shine" aria-hidden="true" />
+      <span className="cta__label">{children}</span>
+    </a>
+  )
+}
+
+function Portfolio() {
+  const [i, setI] = useState(0)
+  const n = portfolio.length
+  const go = (d) => setI((prev) => (prev + d + n) % n)
+
+  return (
+    <div className="carousel">
+      <button className="carousel__arrow left" onClick={() => go(-1)} aria-label="Назад">
+        ‹
+      </button>
+
+      <div className="carousel__viewport">
+        <div className="carousel__track" style={{ transform: `translateX(-${i * 100}%)` }}>
+          {portfolio.map((item, idx) => (
+            <figure className="slide" key={idx}>
+              <div className="slide__frame glass">
+                <div className="slide__badge">{item.tag}</div>
+                {/* Замените заглушку на скрин: положите файл в public/portfolio/ и укажите img в data.js */}
+                {item.img ? (
+                  <img src={item.img} alt={item.title} className="slide__img" />
+                ) : (
+                  <div className="slide__placeholder">
+                    <div className="doc-lines">
+                      <span /><span /><span /><span /><span /><span />
+                    </div>
+                    <p className="slide__ph-title">{item.title}</p>
+                  </div>
+                )}
+              </div>
+              <figcaption className="slide__caption">
+                <strong>{idx + 1})</strong> {item.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+
+      <button className="carousel__arrow right" onClick={() => go(1)} aria-label="Вперёд">
+        ›
+      </button>
+
+      <div className="carousel__dots">
+        {portfolio.map((_, idx) => (
+          <button
+            key={idx}
+            className={`dot ${idx === i ? 'active' : ''}`}
+            onClick={() => setI(idx)}
+            aria-label={`Слайд ${idx + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default function App() {
+  return (
+    <div className="page">
+      {/* мягкие розовые блобы фона */}
+      <div className="bg-blob b1" />
+      <div className="bg-blob b2" />
+      <div className="bg-blob b3" />
+
+      {/* ================= HERO ================= */}
+      <header className="hero container">
+        <div className="hero__left">
+          <div className="hero__note glass">
+            Я репетитор и научный консультант с&nbsp;<b>5-летним опытом</b>.
+          </div>
+
+          <blockquote className="hero__quote">
+            <span className="quote-mark">“</span>
+            За плечами — путь от студенческой курсовой до кандидатской диссертации.
+            Хорошо знаю ГОСТ, вузовские стандарты и тонкости защиты.
+            <br />
+            <br />
+            Мои тексты всегда проходят проверку на плагиат, а слайды получают похвалу
+            от комиссии. Работаю со студентами любых специальностей и с
+            коллегами-репетиторами, которым нужны готовые методические материалы.
+          </blockquote>
+
+          <CTAButton className="cta--xl">заказать услугу</CTAButton>
+        </div>
+
+        <div className="hero__right">
+          <figure className="photo-card glass">
+            <img src={annaPhoto} alt="Анна" className="photo" />
+            <figcaption className="photo-name">Анна</figcaption>
+          </figure>
+        </div>
+      </header>
+
+      {/* ============== ДЛЯ СТУДЕНТОВ ============== */}
+      <section className="container section">
+        <h2 className="section-title">
+          <span className="hl">Для студентов</span>
+        </h2>
+
+        <div className="table-card glass">
+          <div className="trow thead">
+            <div>Услуга</div>
+            <div>Что входит</div>
+            <div>Сроки</div>
+          </div>
+          {studentServices.map((s, idx) => (
+            <div className="trow" key={idx}>
+              <div className="cell-service">{s.service}</div>
+              <div className="cell-muted">{s.includes}</div>
+              <div className="cell-term">{s.term}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="combo glass">
+          <div className="combo__title">Комбо-пакет — диплом + презентация + речь</div>
+          <div className="combo__badge">Скидка 15% при заказе всех трёх услуг</div>
+        </div>
+      </section>
+
+      {/* ============== ДЛЯ РЕПЕТИТОРОВ ============== */}
+      <section className="container section">
+        <h2 className="section-title">
+          <span className="hl hl--violet">Для репетиторов</span>
+        </h2>
+
+        <div className="table-card glass">
+          <div className="trow thead two">
+            <div>Услуга</div>
+            <div>Описание</div>
+          </div>
+          {tutorServices.map((s, idx) => (
+            <div className="trow two" key={idx}>
+              <div className="cell-service">{s.service}</div>
+              <div className="cell-muted">{s.desc}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="combo combo--violet glass">
+          <div className="combo__eyebrow">полный аутсорс подготовки материалов</div>
+          <div className="combo__title">Абонемент на месяц</div>
+          <div className="combo__badge">
+            4 комплекта (презентация + тест) со скидкой 20% — идеально для регулярных занятий
+          </div>
+        </div>
+      </section>
+
+      {/* ================= ЦЕНЫ ================= */}
+      <section className="container section">
+        <h2 className="section-title"><span className="hl">Цены</span></h2>
+        <p className="prices-note">
+          Окончательная стоимость зависит от сложности, объёма и срочности.
+        </p>
+
+        <div className="prices-grid">
+          <div className="price-card glass">
+            <h3 className="price-card__head">Для студентов</h3>
+            {studentPrices.map((p, idx) => (
+              <div className={`prow ${p.highlight ? 'prow--hl' : ''}`} key={idx}>
+                <span className="prow__name">{p.service}</span>
+                <span className="prow__price">
+                  {p.price}
+                  {p.note && <em className="prow__note">{p.note}</em>}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="price-card glass">
+            <h3 className="price-card__head price-card__head--violet">Для репетиторов</h3>
+            {tutorPrices.map((p, idx) => (
+              <div className={`prow ${p.highlight ? 'prow--hl' : ''}`} key={idx}>
+                <span className="prow__name">{p.service}</span>
+                <span className="prow__price">
+                  {p.price}
+                  {p.note && <em className="prow__note">{p.note}</em>}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p className="urgent-note">Срочный заказ (менее 24 часов) — +30% к цене.</p>
+      </section>
+
+      {/* ================= ПОРТФОЛИО ================= */}
+      <section className="container section">
+        <h2 className="section-title"><span className="hl">Портфолио</span></h2>
+        <Portfolio />
+      </section>
+
+      {/* ================= КОНТАКТ / TG + QR ================= */}
+      <section className="container section contact">
+        <div className="contact__card glass">
+          <div className="contact__text">
+            <h3>Готовы начать?</h3>
+            <p>
+              Напишите мне в Telegram — обсудим задачу, сроки и стоимость.
+              Отвечаю быстро.
+            </p>
+            <CTAButton>Написать в Telegram {TELEGRAM_HANDLE}</CTAButton>
+          </div>
+
+          <a
+            href={TELEGRAM}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="qr-wrap"
+            aria-label="QR-код на Telegram"
+          >
+            <div className="qr glass">
+              <QRCodeSVG
+                value={TELEGRAM}
+                size={168}
+                bgColor="transparent"
+                fgColor="#e5559b"
+                level="M"
+                marginSize={2}
+              />
+            </div>
+            <span className="qr-caption">Наведите камеру · {TELEGRAM_HANDLE}</span>
+          </a>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <span>© {new Date().getFullYear()} Анна · Репетитор и научный консультант</span>
+      </footer>
+    </div>
+  )
+}
