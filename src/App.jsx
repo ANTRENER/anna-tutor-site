@@ -42,15 +42,25 @@ function Portfolio() {
             <figure className="slide" key={idx}>
               <div className="slide__frame glass">
                 <div className="slide__badge">{item.tag}</div>
-                {/* Замените заглушку на скрин: положите файл в public/portfolio/ и укажите img в data.js */}
-                {item.img ? (
-                  <img src={item.img} alt={item.title} className="slide__img" />
+                <p className="slide__title">{item.title}</p>
+
+                {item.images && item.images.length ? (
+                  <div className={`slide__imgs count-${item.images.length}`}>
+                    {item.images.map((src, k) => (
+                      <img src={src} alt={item.title} className="slide__photo" key={k} loading="lazy" />
+                    ))}
+                  </div>
                 ) : (
                   <div className="slide__placeholder">
-                    <div className="doc-lines">
-                      <span /><span /><span /><span /><span /><span />
-                    </div>
+                    <div className="doc-lines"><span /><span /><span /><span /><span /><span /></div>
                     <p className="slide__ph-title">{item.title}</p>
+                  </div>
+                )}
+
+                {item.review && (
+                  <div className="slide__review">
+                    <span className="slide__review-label">мини-отзыв</span>
+                    <img src={item.review} alt="Отзыв" className="slide__review-img" loading="lazy" />
                   </div>
                 )}
               </div>
@@ -102,8 +112,11 @@ export default function App() {
             <br />
             <br />
             Мои тексты всегда проходят проверку на плагиат, а слайды получают похвалу
-            от комиссии. Работаю со студентами любых специальностей и с
-            коллегами-репетиторами, которым нужны готовые методические материалы.
+            от комиссии.
+            <br />
+            Работаю со студентами любых специальностей и с коллегами-репетиторами,
+            которым нужны готовые методические материалы.
+            <span className="quote-mark quote-mark--close">”</span>
           </blockquote>
 
           <CTAButton className="cta--xl">заказать услугу</CTAButton>
@@ -207,7 +220,11 @@ export default function App() {
           </div>
         </div>
 
-        <p className="urgent-note">Срочный заказ (менее 24 часов) — +30% к цене.</p>
+        <div className="fix-note glass">
+          Исправлю работу любой сложности, чтобы она прошла проверку и удовлетворила
+          преподавателя&nbsp;— <b>от 1000 ₽</b>
+        </div>
+        <p className="urgent-note">Срочный заказ (менее 24 часов) +30% к цене.</p>
       </section>
 
       {/* ================= ПОРТФОЛИО ================= */}
@@ -223,7 +240,6 @@ export default function App() {
             <h3>Готовы начать?</h3>
             <p>
               Напишите мне в Telegram — обсудим задачу, сроки и стоимость.
-              Отвечаю быстро.
             </p>
             <CTAButton>Написать в Telegram {TELEGRAM_HANDLE}</CTAButton>
           </div>
