@@ -95,28 +95,35 @@ body {
 .hero {
   position: relative; z-index: 1;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 40px;
+  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-areas:
+    "note  photo"
+    "quote photo"
+    "cta   photo";
   align-items: center;
+  column-gap: 44px; row-gap: 12px;
   padding: 70px 0 40px;
+  text-align: center;
 }
 .hero__note {
+  grid-area: note;
+  justify-self: center;
   display: inline-block;
-  padding: 12px 20px;
+  padding: 12px 22px;
   border-radius: 999px;
   font-size: 16px;
   color: var(--ink);
-  margin-bottom: 22px;
 }
 .hero__note b { color: var(--pink-600); }
 .hero__quote {
-  margin: 0 0 30px;
+  grid-area: quote;
+  margin: 6px 0 12px;
   font-size: clamp(17px, 1.6vw, 20px);
-  line-height: 1.65;
+  line-height: 1.7;
   color: var(--ink);
   position: relative;
-  padding-left: 8px;
 }
+.hero__cta { grid-area: cta; justify-self: center; }
 .quote-mark {
   font-family: var(--serif);
   font-size: 64px;
@@ -127,11 +134,14 @@ body {
 }
 .quote-mark--close { margin-right: 0; margin-left: 4px; vertical-align: -26px; }
 
-.hero__right { display: flex; justify-content: center; }
 .photo-card {
+  grid-area: photo;
+  align-self: center;
+  justify-self: center;
+  margin: 0;
   padding: 14px;
   border-radius: var(--radius);
-  width: min(440px, 90%);
+  width: min(440px, 92%);
 }
 .photo {
   width: 100%;
@@ -210,35 +220,35 @@ body {
   font-weight: 800; color: var(--pink-600); text-align: right; white-space: nowrap;
 }
 
-/* ================= КОМБО-БЛОК ================= */
+/* ============= КОМБО-СНОСКА (заметная, но НЕ кнопка) ============= */
 .combo {
   margin-top: 24px;
-  border-radius: var(--radius);
-  padding: 30px 34px;
+  border-radius: 22px;
+  padding: 24px 30px;
   text-align: center;
-  background:
-    linear-gradient(120deg, rgba(255,143,196,.9), rgba(255,95,168,.9)) padding-box,
-    rgba(255,255,255,.4);
-  color: #fff;
-  box-shadow: 0 20px 50px rgba(255, 95, 168, 0.35);
-  position: relative;
-  overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--ink);
+  background: linear-gradient(100deg, rgba(255,143,196,.16), rgba(199,155,255,.14));
+  border: 1.5px dashed rgba(255, 95, 168, 0.55);
 }
-.combo::before {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%);
-  transform: translateX(-120%); animation: shine 4s ease-in-out infinite 1s;
+.combo--violet {
+  border-color: rgba(168, 107, 255, 0.5);
+  background: linear-gradient(100deg, rgba(199,155,255,.18), rgba(255,143,196,.12));
 }
-.combo--violet { background: linear-gradient(120deg, rgba(168,107,255,.92), rgba(255,95,168,.9)); }
 .combo__eyebrow {
-  text-transform: uppercase; letter-spacing: 1.5px; font-size: 13px;
-  font-weight: 700; opacity: .95; margin-bottom: 8px;
+  text-transform: uppercase; letter-spacing: 1.2px; font-size: 13px;
+  font-weight: 800; color: var(--violet-500); text-align: center;
 }
-.combo__title { font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; position: relative; z-index: 1; }
-.combo__badge {
-  display: inline-block; margin-top: 14px; padding: 10px 20px;
-  background: rgba(255,255,255,.28); border: 1px solid rgba(255,255,255,.5);
-  border-radius: 999px; font-weight: 700; font-size: 16px; position: relative; z-index: 1;
+.combo__title { font-size: clamp(19px, 2.4vw, 26px); font-weight: 800; color: var(--pink-600); }
+.combo--violet .combo__title { color: var(--violet-500); }
+.combo__save {
+  font-size: 17px; font-weight: 800; line-height: 1.4;
+  background: linear-gradient(100deg, var(--pink-500), var(--pink-600));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.combo__save--violet {
+  background: linear-gradient(100deg, var(--violet-500), var(--pink-500));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
 /* ================= ЦЕНЫ ================= */
@@ -268,11 +278,14 @@ body {
   background: linear-gradient(100deg, rgba(255,143,196,.28), rgba(199,155,255,.22));
 }
 .prow--hl .prow__name { font-weight: 800; }
+/* сноска про исправление — внутри колонки «Для студентов», белый фон */
 .fix-note {
-  margin: 24px auto 0; max-width: 720px; text-align: center;
-  padding: 18px 26px; border-radius: 18px; font-size: 17px; line-height: 1.5; color: var(--ink);
-  border: 1px solid rgba(255, 143, 196, 0.5);
-  background: linear-gradient(100deg, rgba(255,143,196,.22), rgba(199,155,255,.18));
+  margin: 12px 0 6px;
+  padding: 14px 16px; border-radius: 14px; text-align: center;
+  font-size: 14.5px; line-height: 1.45; color: var(--ink);
+  background: #fff;
+  border: 1.5px solid rgba(255, 95, 168, 0.45);
+  box-shadow: 0 8px 20px rgba(255, 120, 180, 0.14);
 }
 .fix-note b { color: var(--pink-600); white-space: nowrap; }
 .urgent-note {
@@ -282,11 +295,15 @@ body {
 
 /* ================= КАРУСЕЛЬ ================= */
 .carousel { position: relative; padding: 0 6px; }
-.carousel__viewport { overflow: hidden; border-radius: var(--radius); }
-.carousel__track { display: flex; transition: transform 0.5s cubic-bezier(.6,.05,.2,1); }
-.slide { flex: 0 0 100%; margin: 0; padding: 8px; }
+.carousel__viewport {
+  overflow: hidden; border-radius: var(--radius);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
+}
+.carousel__viewport:active { cursor: grabbing; }
+.carousel__track { display: flex; align-items: stretch; transition: transform 0.5s cubic-bezier(.6,.05,.2,1); }
+.slide { flex: 0 0 100%; margin: 0; padding: 8px; display: flex; }
 .slide__frame {
-  position: relative; border-radius: 20px; padding: 54px 18px 18px;
+  position: relative; border-radius: 20px; padding: 54px 18px 18px; flex: 1;
   min-height: 320px; display: flex; flex-direction: column; align-items: center; gap: 14px;
 }
 .slide__badge {
@@ -298,15 +315,16 @@ body {
 .slide__title {
   margin: 0; font-weight: 800; font-size: 18px; color: var(--pink-600); text-align: center;
 }
-.slide__imgs { display: grid; gap: 14px; width: 100%; }
+.slide__imgs { display: grid; gap: 14px; width: 100%; align-items: stretch; }
 .slide__imgs.count-2 { grid-template-columns: 1fr 1fr; }
+/* фиксированная высота — карточки и картинки выглядят ровно */
 .slide__photo {
-  width: 100%; max-height: 460px; object-fit: contain; border-radius: 12px;
+  width: 100%; height: 400px; object-fit: contain; border-radius: 12px;
   background: #fff; padding: 8px;
   box-shadow: 0 8px 22px rgba(255, 120, 180, 0.18);
   border: 1px solid rgba(255, 160, 205, 0.35);
 }
-.slide__imgs.count-2 .slide__photo { max-height: 360px; }
+.slide__imgs.count-2 .slide__photo { height: 340px; }
 
 /* мини-отзыв под скрином проверки */
 .slide__review {
@@ -353,6 +371,7 @@ body {
   background: rgba(255, 143, 196, 0.4); transition: all .25s;
 }
 .dot.active { background: var(--pink-500); width: 30px; border-radius: 6px; }
+.carousel__hint { text-align: center; margin-top: 12px; font-size: 13px; color: var(--ink-soft); }
 
 /* ================= КОНТАКТ ================= */
 .contact__card {
@@ -376,15 +395,21 @@ body {
 
 /* ================= АДАПТИВ ================= */
 @media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; padding-top: 40px; }
-  .hero__right { order: -1; }
-  .trow, .trow.two { grid-template-columns: 1fr; gap: 6px; padding: 16px 18px; }
+  /* Мобильный порядок: сначала подпись «я научный консультант», ниже фото, затем текст и кнопка */
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-areas: "note" "photo" "quote" "cta";
+    padding-top: 40px;
+    text-align: center;
+  }
+  .trow, .trow.two { grid-template-columns: 1fr; gap: 6px; padding: 16px 18px; text-align: center; }
   .thead { display: none; }
-  .cell-term { text-align: left; }
+  .cell-term { text-align: center; }
   .cell-service { font-size: 17px; }
+  .cell-muted { text-align: center; }
   .prices-grid { grid-template-columns: 1fr; }
   .slide__imgs.count-2 { grid-template-columns: 1fr; }
-  .slide__imgs.count-2 .slide__photo { max-height: 460px; }
+  .slide__imgs.count-2 .slide__photo { height: 400px; }
   .contact__card { grid-template-columns: 1fr; text-align: center; }
   .contact__text .cta { width: 100%; }
   .qr-wrap { margin: 0 auto; }

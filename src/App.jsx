@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, Fragment } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import annaPhoto from './assets/ania_sajt.jpg'
 import {
@@ -30,13 +30,27 @@ function Portfolio() {
   const n = portfolio.length
   const go = (d) => setI((prev) => (prev + d + n) % n)
 
+  // Свайп рукой (мышь + тач через Pointer Events)
+  const drag = useRef({ x: 0, active: false })
+  const onDown = (e) => { drag.current = { x: e.clientX, active: true } }
+  const onUp = (e) => {
+    if (!drag.current.active) return
+    drag.current.active = false
+    const dx = e.clientX - drag.current.x
+    if (dx <= -50) go(1)
+    else if (dx >= 50) go(-1)
+  }
+
   return (
     <div className="carousel">
-      <button className="carousel__arrow left" onClick={() => go(-1)} aria-label="Назад">
-        ‹
-      </button>
+      <button className="carousel__arrow left" onClick={() => go(-1)} aria-label="Назад">‹</button>
 
-      <div className="carousel__viewport">
+      <div
+        className="carousel__viewport"
+        onPointerDown={onDown}
+        onPointerUp={onUp}
+        onPointerLeave={onUp}
+      >
         <div className="carousel__track" style={{ transform: `translateX(-${i * 100}%)` }}>
           {portfolio.map((item, idx) => (
             <figure className="slide" key={idx}>
@@ -47,20 +61,21 @@ function Portfolio() {
                 {item.images && item.images.length ? (
                   <div className={`slide__imgs count-${item.images.length}`}>
                     {item.images.map((src, k) => (
-                      <img src={src} alt={item.title} className="slide__photo" key={k} loading="lazy" />
+                      <img
+                        src={src}
+                        alt={item.title}
+                        className="slide__photo"
+                        key={k}
+                        draggable={false}
+                      />
                     ))}
                   </div>
-                ) : (
-                  <div className="slide__placeholder">
-                    <div className="doc-lines"><span /><span /><span /><span /><span /><span /></div>
-                    <p className="slide__ph-title">{item.title}</p>
-                  </div>
-                )}
+                ) : null}
 
                 {item.review && (
                   <div className="slide__review">
                     <span className="slide__review-label">мини-отзыв</span>
-                    <img src={item.review} alt="Отзыв" className="slide__review-img" loading="lazy" />
+                    <img src={item.review} alt="Отзыв" className="slide__review-img" draggable={false} />
                   </div>
                 )}
               </div>
@@ -72,9 +87,7 @@ function Portfolio() {
         </div>
       </div>
 
-      <button className="carousel__arrow right" onClick={() => go(1)} aria-label="Вперёд">
-        ›
-      </button>
+      <button className="carousel__arrow right" onClick={() => go(1)} aria-label="Вперёд">›</button>
 
       <div className="carousel__dots">
         {portfolio.map((_, idx) => (
@@ -86,6 +99,7 @@ function Portfolio() {
           />
         ))}
       </div>
+      <p className="carousel__hint">Листайте пальцем или стрелками →</p>
     </div>
   )
 }
@@ -100,33 +114,31 @@ export default function App() {
 
       {/* ================= HERO ================= */}
       <header className="hero container">
-        <div className="hero__left">
-          <div className="hero__note glass">
-            Я репетитор и научный консультант с&nbsp;<b>5-летним опытом</b>.
-          </div>
-
-          <blockquote className="hero__quote">
-            <span className="quote-mark">“</span>
-            За плечами — путь от студенческой курсовой до кандидатской диссертации.
-            Хорошо знаю ГОСТ, вузовские стандарты и тонкости защиты.
-            <br />
-            <br />
-            Мои тексты всегда проходят проверку на плагиат, а слайды получают похвалу
-            от комиссии.
-            <br />
-            Работаю со студентами любых специальностей и с коллегами-репетиторами,
-            которым нужны готовые методические материалы.
-            <span className="quote-mark quote-mark--close">”</span>
-          </blockquote>
-
-          <CTAButton className="cta--xl">заказать услугу</CTAButton>
+        <div className="hero__note glass">
+          Я репетитор и научный консультант с&nbsp;<b>5-летним опытом</b>.
         </div>
 
-        <div className="hero__right">
-          <figure className="photo-card glass">
-            <img src={annaPhoto} alt="Анна" className="photo" />
-            <figcaption className="photo-name">Анна</figcaption>
-          </figure>
+        <figure className="photo-card glass">
+          <img src={annaPhoto} alt="Анна" className="photo" />
+          <figcaption className="photo-name">Анна</figcaption>
+        </figure>
+
+        <blockquote className="hero__quote">
+          <span className="quote-mark">“</span>
+          За плечами — путь от студенческой курсовой до кандидатской диссертации.
+          Хорошо знаю ГОСТ, вузовские стандарты и тонкости защиты.
+          <br />
+          <br />
+          Мои тексты всегда проходят проверку на плагиат, а слайды получают похвалу
+          от комиссии.
+          <br />
+          Работаю со студентами любых специальностей и с коллегами-репетиторами,
+          которым нужны готовые методические материалы.
+          <span className="quote-mark quote-mark--close">”</span>
+        </blockquote>
+
+        <div className="hero__cta">
+          <CTAButton className="cta--xl">заказать услугу</CTAButton>
         </div>
       </header>
 
@@ -152,8 +164,8 @@ export default function App() {
         </div>
 
         <div className="combo glass">
-          <div className="combo__title">Комбо-пакет — диплом + презентация + речь</div>
-          <div className="combo__badge">Скидка 15% при заказе всех трёх услуг</div>
+          <span className="combo__title">Комбо-пакет — диплом + презентация + речь</span>
+          <span className="combo__save">🎁 Скидка 15% при заказе всех трёх услуг</span>
         </div>
       </section>
 
@@ -177,11 +189,11 @@ export default function App() {
         </div>
 
         <div className="combo combo--violet glass">
-          <div className="combo__eyebrow">полный аутсорс подготовки материалов</div>
-          <div className="combo__title">Абонемент на месяц</div>
-          <div className="combo__badge">
+          <span className="combo__eyebrow">полный аутсорс подготовки материалов</span>
+          <span className="combo__title">Абонемент на месяц</span>
+          <span className="combo__save combo__save--violet">
             4 комплекта (презентация + тест) со скидкой 20% — идеально для регулярных занятий
-          </div>
+          </span>
         </div>
       </section>
 
@@ -196,13 +208,21 @@ export default function App() {
           <div className="price-card glass">
             <h3 className="price-card__head">Для студентов</h3>
             {studentPrices.map((p, idx) => (
-              <div className={`prow ${p.highlight ? 'prow--hl' : ''}`} key={idx}>
-                <span className="prow__name">{p.service}</span>
-                <span className="prow__price">
-                  {p.price}
-                  {p.note && <em className="prow__note">{p.note}</em>}
-                </span>
-              </div>
+              <Fragment key={idx}>
+                {p.highlight && (
+                  <div className="fix-note">
+                    Исправлю работу любой сложности, чтобы она прошла проверку и
+                    удовлетворила преподавателя&nbsp;— <b>от 1000 ₽</b>
+                  </div>
+                )}
+                <div className={`prow ${p.highlight ? 'prow--hl' : ''}`}>
+                  <span className="prow__name">{p.service}</span>
+                  <span className="prow__price">
+                    {p.price}
+                    {p.note && <em className="prow__note">{p.note}</em>}
+                  </span>
+                </div>
+              </Fragment>
             ))}
           </div>
 
@@ -220,10 +240,6 @@ export default function App() {
           </div>
         </div>
 
-        <div className="fix-note glass">
-          Исправлю работу любой сложности, чтобы она прошла проверку и удовлетворила
-          преподавателя&nbsp;— <b>от 1000 ₽</b>
-        </div>
         <p className="urgent-note">Срочный заказ (менее 24 часов) +30% к цене.</p>
       </section>
 
@@ -238,9 +254,7 @@ export default function App() {
         <div className="contact__card glass">
           <div className="contact__text">
             <h3>Готовы начать?</h3>
-            <p>
-              Напишите мне в Telegram — обсудим задачу, сроки и стоимость.
-            </p>
+            <p>Напишите мне в Telegram — обсудим задачу, сроки и стоимость.</p>
             <CTAButton>Написать в Telegram {TELEGRAM_HANDLE}</CTAButton>
           </div>
 
