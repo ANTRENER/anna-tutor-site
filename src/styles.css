@@ -255,7 +255,7 @@ body {
 .prices-note {
   text-align: center; color: var(--ink-soft); font-size: 14px; margin: -14px 0 26px;
 }
-.prices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.prices-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
 .price-card { border-radius: var(--radius); padding: 24px 26px; }
 .price-card__head {
   margin: 0 0 14px; font-size: 22px; font-weight: 800; text-align: center;
@@ -267,11 +267,12 @@ body {
   padding: 14px 6px; border-bottom: 1px dashed rgba(255, 160, 205, 0.4);
 }
 .prow:last-child { border-bottom: none; }
-.prow__name { font-weight: 600; }
+.prow__name { font-weight: 600; min-width: 0; }
 .prow__price { font-weight: 800; color: var(--pink-600); white-space: nowrap; text-align: right; }
 .prow__note {
   display: block; font-style: normal; font-size: 12px; font-weight: 600;
   color: var(--ink-soft); margin-top: 2px;
+  white-space: normal;
 }
 .prow--hl {
   margin: 8px -12px 0; padding: 16px 18px; border-radius: 16px; border-bottom: none;
